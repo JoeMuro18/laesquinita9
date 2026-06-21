@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas Realizadas - La Esquinita.pe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- ESTILOS BASE (ESCRITORIO / PC PERFECTO) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            box-sizing: border-box;
+            background-color: #fdfbf7;
+        }
+
+        .panel-header {
+            background-color: #d12c42;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #000;
+            position: relative;
+            z-index: 1000;
+        }
+        
+        .header-left {
+            flex: 0 0 20%;
+            min-width: 180px;
+        }
+        
+        .panel-logo { font-size: 26px; font-weight: 800; color: #fff; margin: 0; font-style: italic; }
+        .panel-logo a { color: #fff; text-decoration: none; transition: opacity 0.2s; }
+        .panel-logo a:hover { opacity: 0.85; }
+        .panel-sub { font-size: 12px; font-weight: 700; color: #f1df22; margin-top: 2px; text-transform: uppercase; }
+        
+        .header-right-side {
+            flex: 0 0 80%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        /* Botón menú hamburguesa (Oculto en PC por defecto) */
+        .menu-toggle-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .panel-nav-links { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            list-style: none; 
+            margin: 0; 
+            padding: 0; 
+            flex-wrap: nowrap;
+        }
+        .panel-nav-links a { 
+            color: #fff; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 13.5px; 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            white-space: nowrap; 
+            display: inline-block;
+            transition: all 0.2s;
+        }
+        .panel-nav-links a.active { 
+            background-color: #f1df22; 
+            color: #000; 
+            border: 2px solid #000; 
+            box-shadow: 2px 2px 0px #000; 
+        }
+        
+        .switch-container {
+            background: #111; 
+            border: 2px solid #000; 
+            box-shadow: 2px 2px 0px #000; 
+            border-radius: 20px; 
+            padding: 5px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            width: 65px; 
+            height: 34px; 
+            box-sizing: border-box; 
+            flex-shrink: 0;
+        }
+
+        /* Contenedor Principal */
+        .panel-container { max-width: 1200px; width: 95%; margin: 40px auto; }
+        .panel-welcome-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 35px; gap: 20px; }
+        .panel-main-title { font-size: 28px; font-weight: 800; text-decoration: underline; margin: 0; }
+        .panel-quote { background-color: #fff; border: 2px solid #000; padding: 10px 20px; font-style: italic; font-weight: 600; max-width: 550px; border-radius: 4px; font-size: 14px; }
+        .panel-quote span { color: #d12c42; }
+
+        /* Estilo horizontal original de filas para PC */
+        .reserva-item-row {
+            background-color: #ffffff;
+            border: 2px solid #000;
+            border-radius: 12px;
+            padding: 18px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        .reserva-user-icon { font-size: 24px; border: 2px solid #000; width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #fff; flex-shrink: 0; }
+        
+        .reserva-badge-verde {
+            background-color: #d4efdf; 
+            border: 2px solid #000;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            flex: 1;
+        }
+        .reserva-badge-verde.cliente { flex: 1.3; } 
+        
+        .check-completado-fijo {
+            background-color: #ffffff;
+            border: 2px solid #000;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 2px 2px 0px #000;
+            flex-shrink: 0;
+        }
+        .sin-reservas-box { text-align: center; padding: 50px; border: 2px dashed #000; border-radius: 12px; font-size: 18px; font-weight: 700; background: #fafafa; }
+
+        /* --- VISTA RESPONSIVA (SÓLO TABLETAS Y CELULARES) --- */
+        @media (max-width: 1024px) {
+            .panel-header {
+                padding: 15px 20px;
+            }
+            .menu-toggle-btn {
+                display: block; /* Muestra el botón hamburguesa */
+            }
+            .header-right-side {
+                flex: none;
+            }
+
+            .panel-nav-links {
+                display: none; /* Esconde el menú horizontal */
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #d12c42;
+                border-bottom: 2px solid #000;
+                padding: 15px 0;
+                gap: 10px;
+            }
+
+            .panel-nav-links.show {
+                display: flex; /* Se despliega al pulsar el botón */
+            }
+
+            .panel-nav-links a {
+                width: 85%;
+                text-align: center;
+                margin: 0 auto;
+            }
+
+            /* Cambia las filas horizontales a bloques apilados verticalmente en móviles */
+            .reserva-item-row {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px;
+                gap: 12px;
+            }
+
+            .reserva-user-icon {
+                align-self: center;
+            }
+
+            .reserva-badge-verde, .reserva-badge-verde.cliente {
+                flex: none;
+                width: 100%;
+                box-sizing: border-box;
+                border-radius: 8px;
+            }
+
+            .check-completado-fijo {
+                align-self: center;
+                margin-top: 5px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .panel-welcome-row {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            .panel-quote {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="panel-header">
+    <div class="header-left">
+        <h1 class="panel-logo"><a href="index.html">La Esquinita.pe</a></h1>
+        <div class="panel-sub">PÁGINA DEL VENDEDOR</div>
+    </div>
+    
+    <div class="header-right-side">
+        <ul class="panel-nav-links" id="navbarLinks">
+            <li><a href="pedidos-pendientes.html">Pedidos pendientes</a></li>
+            <li><a href="pedidos-realizados.html">Pedidos realizados</a></li>
+            <li><a href="estadisticas.html">Estadísticas</a></li>
+            <li><a href="reservas-pendientes.html">Reservas pendientes</a></li>
+            <li><a href="reservas-realizadas.html" class="active">Reservas realizadas</a></li>
+            <li><a href="reseñas.html">Reseñas</a></li>
+        </ul>
+
+        <div class="switch-container">
+            <button id="btnSwitchTienda" onclick="alternarEstadoTienda()" style="background: #3a1b1b; border: 2px solid #ff4d4d; width: 100%; height: 100%; border-radius: 15px; cursor: pointer; position: relative; transition: all 0.25s ease; padding: 0; outline: none;">
+                <div id="circuloSwitch" style="background: #fff; width: 16px; height: 16px; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94); display: flex; align-items: center; justify-content: center; box-shadow: 0px 1px 3px rgba(0,0,0,0.4);">
+                    <div id="ledPunto" style="width: 6px; height: 6px; border-radius: 50%; background: #ff4d4d; transition: background 0.25s;"></div>
+                </div>
+            </button>
+        </div>
+
+        <button class="menu-toggle-btn" onclick="toggleMenu()" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<main class="panel-container">
+    <div class="panel-welcome-row">
+        <h2 class="panel-main-title">Reservas realizadas</h2>
+        <div class="panel-quote">"Tu esfuerzo diario, nuestro orgullo. <span>Gestiona tus ventas y haz crecer el sabor que nos une</span>"</div>
+    </div>
+
+    <div id="listaReservasRealizadasContenedor"></div>
+</main>
+
+<script>
+    // Lógica para desplegar el menú móvil
+    function toggleMenu() {
+        const navLinks = document.getElementById("navbarLinks");
+        navLinks.classList.toggle("show");
+    }
+
+    // Lógica del interruptor de la tienda
+    function alternarEstadoTienda() {
+        let estadoActual = localStorage.getItem("estadoTiendaEsquinita") || "CERRADO";
+        let nuevoEstado = (estadoActual === "ABIERTO") ? "CERRADO" : "ABIERTO";
+        
+        localStorage.setItem("estadoTiendaEsquinita", nuevoEstado);
+        actualizarInterfazSwitch(nuevoEstado);
+    }
+
+    function actualizarInterfazSwitch(estado) {
+        const btn = document.getElementById("btnSwitchTienda");
+        const circulo = document.getElementById("circuloSwitch");
+        const led = document.getElementById("ledPunto");
+
+        if (estado === "ABIERTO") {
+            btn.style.backgroundColor = "#1b3a24"; 
+            btn.style.borderColor = "#2ecc71";     
+            circulo.style.left = "31px";            
+            led.style.background = "#2ecc71";       
+            circulo.style.boxShadow = "0px 0px 6px #2ecc71";
+        } else {
+            btn.style.backgroundColor = "#3a1b1b"; 
+            btn.style.borderColor = "#ff4d4d";     
+            circulo.style.left = "2px";             
+            led.style.background = "#ff4d4d";       
+            circulo.style.boxShadow = "0px 1px 3px rgba(0,0,0,0.4)";
+        }
+    }
+
+    // Cargar historial dinámico desde LocalStorage
+    function cargarReservasRealizadas() {
+        const contenedor = document.getElementById("listaReservasRealizadasContenedor");
+        const realizadas = JSON.parse(localStorage.getItem("reservasRealizadasEsquinita")) || [];
+
+        if (realizadas.length === 0) {
+            contenedor.innerHTML = `
+                <div class="sin-reservas-box">
+                    <i class="fa-solid fa-clock-rotate-left" style="margin-bottom:12px; display:block; font-size:28px; color:#666;"></i>
+                    Historial de reservas vacío. Aquí aparecerán los clientes que ya asistieron.
+                </div>`;
+            return;
+        }
+
+        contenedor.innerHTML = "";
+        realizadas.forEach((reserva, index) => {
+            contenedor.innerHTML += `
+                <div class="reserva-item-row" id="realizada-${index}">
+                    <div class="reserva-user-icon"><i class="fa-solid fa-user"></i></div>
+                    
+                    <div class="reserva-badge-verde cliente">
+                        ${reserva.cliente}<br>
+                        <span style="font-weight:500; font-size:13px; color:#333;">${reserva.telefono}</span>
+                    </div>
+                    
+                    <div class="reserva-badge-verde"><i class="fa-solid fa-calendar-days"></i> ${reserva.fecha}</div>
+                    
+                    <div class="reserva-badge-verde"><i class="fa-solid fa-users"></i> ${reserva.personas} pers.</div>
+                    
+                    <div class="reserva-badge-verde"><i class="fa-solid fa-clock"></i> ${reserva.hora}</div>
+                    
+                    <div class="check-completado-fijo">
+                        <i class="fa-solid fa-check" style="color: #000;"></i>
+                    </div>
+                </div>`;
+        });
+    }
+
+    // Inicializaciones al cargar la página
+    window.addEventListener("DOMContentLoaded", () => {
+        let estadoGuardado = localStorage.getItem("estadoTiendaEsquinita") || "CERRADO";
+        actualizarInterfazSwitch(estadoGuardado);
+        cargarReservasRealizadas();
+    });
+</script>
+</body>
+</html>

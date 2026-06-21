@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promociones - La Esquinita.pe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .btn-toggle-entrega {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #000;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        /* ===================================================
+           ESTILOS PROFESIONALES DEL MODAL DE SELECCIÓN DE CREMAS
+           =================================================== */
+        .cremas-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .cremas-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .cremas-modal {
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            padding: 25px;
+            box-shadow: 6px 6px 0px #000;
+            transform: scale(0.9);
+            transition: transform 0.2s ease;
+            text-align: center;
+            color: #000;
+            font-family: sans-serif;
+        }
+        .cremas-overlay.active .cremas-modal {
+            transform: scale(1);
+        }
+        .modal-header-title {
+            font-size: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 0 0 5px 0;
+        }
+        .modal-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin: 0 0 20px 0;
+            font-weight: 700;
+        }
+        .cremas-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .crema-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 11px 15px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.15s ease;
+        }
+        .crema-option:hover {
+            background: #fffbfa;
+            border-color: #d12c42;
+        }
+        .crema-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #d12c42;
+            cursor: pointer;
+        }
+        .crema-option.selected {
+            background-color: #fce4d6;
+            border-color: #000;
+        }
+        .nota-delivery {
+            font-size: 12px;
+            color: #666;
+            background: #f5f5f5;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            text-align: left;
+        }
+        .nota-delivery i { color: #d12c42; margin-right: 4px; }
+        .btn-confirmar-cremas {
+            width: 100%;
+            background-color: #f1df22;
+            color: #000;
+            border: 2px solid #000;
+            padding: 12px;
+            border-radius: 25px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px #000;
+            letter-spacing: 0.5px;
+        }
+        .btn-confirmar-cremas:hover { background-color: #dbca1f; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">La Esquinita.pe</a>
+                <div class="subtitulo-cliente">
+                    SECCION CLIENTES
+                </div>
+            </div>
+
+            <ul>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="promociones.html" class="activo">Promociones</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="resenas.html">Reseñas</a></li>
+            </ul>
+
+            <div class="cart" onclick="abrirCarrito()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="contador">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="promociones-header">
+        <div class="oferta-box">
+            OFERTAS<br>
+            POR TIEMPO<br>
+            LIMITADO
+        </div>
+
+        <div class="promo-titulo">
+            <h1>NUESTRAS <span>PROMOCIONES</span></h1>
+            <p>
+                "Combos irresistibles, precios increíbles.
+                Porque comer rico no tiene que costar más."
+            </p>
+        </div>
+
+        <div class="delivery-box">
+            <i class="fa-solid fa-truck-fast"></i>
+            <p>Delivery Autorizado<br>Costo de 5 soles</p>
+        </div>
+    </section>
+
+    <section class="promociones-grid">
+
+        <div class="combo-card">
+            <div class="combo-top rojo">
+                Combo Broster
+            </div>
+            <img src="combo-broster.jpg" alt="Combo Broster">
+            <ul>
+                <li>2 piezas de pollo (pierna)</li>
+                <li>Papas fritas</li>
+                <li>Una gaseosa personal</li>
+            </ul>
+            <div class="precio-promo">
+                S/19
+            </div>
+            <button onclick="lanzarModalCremas('Combo Broster')">
+                Agregar
+            </button>
+        </div>
+
+        <div class="combo-card">
+            <div class="combo-top amarillo">
+                Combo Parrillero
+            </div>
+            <img src="combo-parrillero.jpg" alt="Combo Parrillero">
+            <ul>
+                <li>Hamburguesa clásica</li>
+                <li>Salchipapa</li>
+                <li>Una gaseosa personal</li>
+            </ul>
+            <div class="precio-promo">
+                S/15
+            </div>
+            <button onclick="lanzarModalCremas('Combo Parrillero')">
+                Agregar
+            </button>
+        </div>
+
+        <div class="combo-card">
+            <div class="combo-top rojo">
+                Combo Familiar
+            </div>
+            <img src="https://static.whataform.com/options/picture_166778559d0436bced5e_56e3b72d4f8431d0261536f770e7644149e8011e.jpg">
+            <ul>
+                <li>8 piezas de pollo</li>
+                <li>2 papas fritas familiares</li>
+                <li>Una gaseosa 1.5L</li>
+            </ul>
+            <div class="precio-promo">
+                S/68
+            </div>
+            <button onclick="lanzarModalCremas('Combo Familiar')">
+                Agregar
+            </button>
+        </div>
+
+        <div class="combo-card">
+            <div class="combo-top amarillo">
+                Combo Amigos
+            </div>
+            <img src="https://images.rappi.pe/products/tmp3587278711549287796574980753.png?d=300x300&e=webp&q=10">
+            <ul>
+                <li>2 salchipapas</li>
+                <li>2 gaseosas personales</li>
+            </ul>
+            <div class="precio-promo">
+                S/12
+            </div>
+            <button onclick="lanzarModalCremas('Combo Amigos')">
+                Agregar
+            </button>
+        </div>
+
+    </section>
+
+    <footer>
+        <div>
+            <h3>La Esquinita.pe</h3>
+            <p>Tu antojo, nuestro sabor</p>
+        </div>
+        <div>
+            <h3>Contacto</h3>
+            <p>932 925 818</p>
+        </div>
+        <div>
+            <h3>Ubicación</h3>
+            <p>Carabayllo - San José</p>
+        </div>
+        <div>
+            <p>&copy; 2026 LA ESQUINITA.PE</p>
+        </div>
+    </footer>
+
+    <div id="mensaje-carrito" class="mensaje-carrito">
+        Producto agregado al carrito
+    </div>
+
+    <div id="panel-carrito" class="panel-carrito">
+        <div class="carrito-header">
+            <h2>CARRITO</h2>
+            <button class="btn-minimizar" onclick="cerrarCarrito()">➖</button>
+        </div>
+
+        <div id="lista-productos">
+            <p class="carrito-vacio">
+                No hay productos agregados
+            </p>
+        </div>
+
+        <div class="resumen-carrito">
+            <p>Subtotal: <span id="subtotal">S/ 0.00</span></p>
+            <p id="label-delivery-carrito">Delivery: <span id="monto-delivery-carrito">S/ 5.00</span></p>
+            <p class="total">TOTAL: <span id="total">S/ 5.00</span></p>
+            <button class="btn-pagar" onclick="abrirModalPago()">
+                PAGAR
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-pago" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); justify-content: center; align-items: center; z-index: 10000;">
+        <div class="modal-caja-pago" style="background-color: #f1df22; color: #000; padding: 20px; border-radius: 10px; width: 90%; max-width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); position: relative; text-align: center; border: 2px solid #000; font-family: sans-serif;">
+            
+            <button onclick="cerrarModalPago()" style="position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 20px; cursor: pointer; font-weight: bold;">✕</button>
+
+            <h2 style="text-decoration: underline; margin-bottom: 5px; font-weight: bold; letter-spacing: 1px; margin-top: 10px;">PAGAR</h2>
+            <h3 style="margin-top: 0; margin-bottom: 15px; font-weight: bold;">YAPE/PLIN</h3>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                <button type="button" id="btnEntregaDelivery" onclick="seleccionarMetodoEntrega('delivery')" class="btn-toggle-entrega" style="background-color: #000; color: #fff;">🛵 Delivery</button>
+                <button type="button" id="btnEntregaRecojo" onclick="seleccionarMetodoEntrega('recojo')" class="btn-toggle-entrega" style="background-color: #fff; color: #000;">🏪 Recojo</button>
+            </div>
+
+            <form id="form-final-pago" onsubmit="event.preventDefault(); sincronizarYEnviarPedidoFinal();" style="display: flex; flex-direction: column; text-align: left; gap: 8px;">
+                
+                <label style="font-weight: bold; margin-bottom: -4px;">Número:</label>
+                <input type="tel" id="pagoNumero" placeholder="Ej. 917299020" style="padding: 10px; border: 2px solid #000; border-radius: 20px; width: 100%; box-sizing: border-box;" required>
+
+                <label style="font-weight: bold; margin-bottom: -4px;">Código de aprobación de compras:</label>
+                <input type="text" id="pagoCodigo" placeholder="Código de la operación" style="padding: 10px; border: 2px solid #000; border-radius: 20px; width: 100%; box-sizing: border-box;" required>
+
+                <div id="contenedor-campos-delivery" style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="font-weight: bold; margin-bottom: -4px;">Dirección / Zona de entrega:</label>
+                    <select id="pagoDireccion" onchange="verificarDistanciaDelivery()" style="padding: 10px; border: 2px solid #000; border-radius: 20px; width: 100%; box-sizing: border-box; background: white; font-weight: bold;" required>
+                        <option value="" disabled selected>-- Selecciona tu zona --</option>
+                        <option value="Santa Rosa">Santa Rosa</option>
+                        <option value="Nueva Juventud">Nueva Juventud</option>
+                        <option value="Recojo en Tienda">Recojo en Tienda</option>
+                    </select>
+                    
+                    <div id="alertaDistanciaModal" style="display: none; background: #fff5f5; border: 2px solid #d12c42; color: #d12c42; padding: 10px; border-radius: 12px; font-weight: bold; font-size: 12px; line-height: 1.4; margin-top: 4px;">
+                        ⚠️ Lo sentimos, esa ubicación se encuentra fuera de nuestro límite de reparto. Solo enviamos a zonas de Santa Rosa y Nueva Juventud.
+                    </div>
+
+                    <label style="font-weight: bold; margin-bottom: -4px;">Dirección Exacta (Mz, Lote, Nro o Referencia):</label>
+                    <input type="text" id="pagoDireccionDetalle" placeholder="Ej: Mz Z1 Lt 15 - Portón negro" style="padding: 10px; border: 2px solid #000; border-radius: 20px; width: 100%; box-sizing: border-box;" required>
+                </div>
+
+                <label style="font-weight: bold; margin-bottom: -4px;">Nombres y apellidos completos:</label>
+                <input type="text" id="pagoNombre" placeholder="Tu nombre completo" style="padding: 10px; border: 2px solid #000; border-radius: 20px; width: 100%; box-sizing: border-box;" required>
+
+                <button type="submit" id="btnEnviarPagoFinal" style="background-color: #d12c42; color: white; border: 2px solid #000; padding: 12px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 15px; letter-spacing: 1px; width: 100%; transition: all 0.2s ease;">PAGAR</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="cremas-overlay" id="overlayCremas">
+        <div class="cremas-modal">
+            <h3 class="modal-header-title">¿Qué cremas deseas?</h3>
+            <p class="modal-subtitle" id="subtituloProducto">Personaliza tu combo</p>
+            
+            <form id="formCremas" onsubmit="event.preventDefault(); procesarAgregadoConCremas();">
+                <div class="cremas-grid">
+                    <label class="crema-option" onclick="toggleEstiloFila(this)">
+                        <span>Kétchup</span>
+                        <input type="checkbox" name="crema" value="Kétchup">
+                    </label>
+                    <label class="crema-option" onclick="toggleEstiloFila(this)">
+                        <span>Mayonesa</span>
+                        <input type="checkbox" name="crema" value="Mayonesa">
+                    </label>
+                    <label class="crema-option" onclick="toggleEstiloFila(this)">
+                        <span>Mostaza</span>
+                        <input type="checkbox" name="crema" value="Mostaza">
+                    </label>
+                    <label class="crema-option" onclick="toggleEstiloFila(this)">
+                        <span>Ocopa</span>
+                        <input type="checkbox" name="crema" value="Ocopa">
+                    </label>
+                    <label class="crema-option" onclick="toggleEstiloFila(this)">
+                        <span>Aceituna</span>
+                        <input type="checkbox" name="crema" value="Aceituna">
+                    </label>
+                    <label class="crema-option" onclick="toggleEstiloFila(this)">
+                        <span>Tártara</span>
+                        <input type="checkbox" name="crema" value="Tártara">
+                    </label>
+                    <label class="crema-option" onclick="toggleEstiloFila(this)">
+                        <span>Ají</span>
+                        <input type="checkbox" name="crema" value="Ají">
+                    </label>
+                </div>
+
+                <div class="nota-delivery">
+                    <i class="fa-solid fa-motorcycle"></i> Las cremas seleccionadas se enviarán en contenedores individuales independientes para cuidar la calidad de tu pedido.
+                </div>
+
+                <button type="submit" class="btn-confirmar-cremas">Confirmar y Agregar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let metodoEntregaActual = "delivery";
+        let productoPendientePorAgregar = "";
+
+        function lanzarModalCremas(nombreBaseCombo) {
+            productoPendientePorAgregar = nombreBaseCombo;
+            document.getElementById("subtituloProducto").innerText = `Para tu: ${productoPendientePorAgregar}`;
+            const filas = document.querySelectorAll('.crema-option');
+            filas.forEach(f => f.classList.remove('selected'));
+            document.getElementById("formCremas").reset();
+            document.getElementById("overlayCremas").classList.add("active");
+        }
+
+        function toggleEstiloFila(elementoFila) {
+            setTimeout(() => {
+                const checkbox = elementoFila.querySelector('input[type="checkbox"]');
+                elementoFila.classList.toggle('selected', checkbox.checked);
+            }, 50);
+        }
+
+        function procesarAgregadoConCremas() {
+            const checkboxes = document.querySelectorAll('input[name="crema"]:checked');
+            let cremasElegidas = [];
+            checkboxes.forEach(cb => cb.value && cremasElegidas.push(cb.value));
+
+            let detalleCremas = checkboxes.length === 7 ? "(Todas las cremas)" : (cremasElegidas.length > 0 ? `(${cremasElegidas.join("+")})` : "(Sin cremas)");
+            let comboFinalString = `${productoPendientePorAgregar} ${detalleCremas}`;
+            document.getElementById("overlayCremas").classList.remove("active");
+
+            if (typeof agregarCarrito === "function") {
+                agregarCarrito(comboFinalString);
+            } else {
+                alert(`Agregado: ${comboFinalString}`);
+            }
+        }
+
+        function seleccionarMetodoEntrega(metodo) {
+            metodoEntregaActual = metodo;
+            const btnDelivery = document.getElementById("btnEntregaDelivery");
+            const btnRecojo = document.getElementById("btnEntregaRecojo");
+            const contenedorDelivery = document.getElementById("contenedor-campos-delivery");
+            
+            const txtSubtotal = document.getElementById("subtotal");
+            const txtTotal = document.getElementById("total");
+            const txtDeliveryCarrito = document.getElementById("monto-delivery-carrito");
+            
+            let valorSubtotal = parseFloat(txtSubtotal.innerText.replace("S/", "").trim()) || 0;
+
+            if (metodo === "recojo") {
+                btnRecojo.style.backgroundColor = "#000"; btnRecojo.style.color = "#fff";
+                btnDelivery.style.backgroundColor = "#fff"; btnDelivery.style.color = "#000";
+                
+                contenedorDelivery.style.display = "none";
+                document.getElementById("pagoDireccion").value = "Recojo en Tienda";
+                document.getElementById("pagoDireccionDetalle").value = "Recojo en Tienda";
+                document.getElementById("pagoDireccion").required = false;
+                document.getElementById("pagoDireccionDetalle").required = false;
+                
+                if(txtDeliveryCarrito) txtDeliveryCarrito.innerText = "S/ 0.00";
+                txtTotal.innerText = `S/ ${valorSubtotal.toFixed(2)}`;
+                
+                if (typeof costoEnvio !== "undefined") costoEnvio = 0;
+                if (typeof envio !== "undefined") envio = 0;
+            } else {
+                btnDelivery.style.backgroundColor = "#000"; btnDelivery.style.color = "#fff";
+                btnRecojo.style.backgroundColor = "#fff"; btnRecojo.style.color = "#000";
+                
+                contenedorDelivery.style.display = "flex";
+                document.getElementById("pagoDireccion").value = "";
+                document.getElementById("pagoDireccionDetalle").value = "";
+                document.getElementById("pagoDireccion").required = true;
+                document.getElementById("pagoDireccionDetalle").required = true;
+                
+                if(txtDeliveryCarrito) txtDeliveryCarrito.innerText = "S/ 5.00";
+                txtTotal.innerText = `S/ ${(valorSubtotal + 5).toFixed(2)}`;
+                
+                if (typeof costoEnvio !== "undefined") costoEnvio = 5;
+                if (typeof envio !== "undefined") envio = 5;
+            }
+        }
+
+        function verificarDistanciaDelivery() {
+            if (metodoEntregaActual === "recojo") return;
+            const selectorZona = document.getElementById("pagoDireccion");
+            const cuadroAlerta = document.getElementById("alertaDistanciaModal");
+            const btnPagar = document.getElementById("btnEnviarPagoFinal");
+
+            if (selectorZona.value === "lejos") {
+                cuadroAlerta.style.display = "block";
+                btnPagar.disabled = true;
+                btnPagar.style.backgroundColor = "#999999";
+                btnPagar.innerText = "ZONA NO PERMITIDA";
+            } else {
+                cuadroAlerta.style.display = "none";
+                btnPagar.disabled = false;
+                btnPagar.style.backgroundColor = "#d12c42";
+                btnPagar.innerText = "PAGAR";
+            }
+        }
+
+        function sincronizarYEnviarPedidoFinal() {
+            const txtSubtotal = document.getElementById("subtotal");
+            const txtTotal = document.getElementById("total");
+            let valorSub = parseFloat(txtSubtotal.innerText.replace("S/", "").trim()) || 0;
+
+            if (metodoEntregaActual === "recojo") {
+                if (txtTotal) txtTotal.innerText = `S/ ${valorSub.toFixed(2)}`;
+                document.getElementById("pagoDireccion").value = "Recojo en Tienda";
+                document.getElementById("pagoDireccionDetalle").value = "Recojo en Tienda";
+                
+                if (typeof costoEnvio !== "undefined") costoEnvio = 0;
+                if (typeof envio !== "undefined") envio = 0;
+            }
+
+            const originalWindowOpen = window.open;
+            window.open = function(url, target) {
+                if (url && url.includes("api.whatsapp.com")) {
+                    try {
+                        let urlObj = new URL(url);
+                        let params = new URLSearchParams(urlObj.search);
+                        let msg = params.get("text");
+
+                        if (msg) {
+                            msg = msg.replace("¡Muchas gracias por su compra! Por favor confirme la recepción del pago.", "");
+                            if (metodoEntregaActual === "recojo") {
+                                msg = msg.replace(/Costo de Envío:.*?\n/gi, "");
+                                msg = msg.replace(/Zona:.*?\n/gi, "");
+                                msg = msg.replace(/Dirección Exacta:.*?\n/gi, "");
+                                msg += "\n\n🏬 *Tipo de Entrega:* Recojo en Tienda\n📍 *Local:* Carabayllo - San José";
+                                msg = msg.replace(/Total:.*?(?=\n|$)/gi, `Total: S/ ${valorSub.toFixed(2)}`);
+                            }
+                            const ahora = new Date();
+                            msg += `\n\n📅 *Fecha:* ${ahora.toLocaleDateString('es-PE')} | ⏰ *Hora:* ${ahora.toLocaleTimeString('es-PE')}`;
+                            params.set("text", msg.trim());
+                            urlObj.search = params.toString();
+                            url = urlObj.toString();
+                        }
+                    } catch (e) { console.error(e); }
+                }
+                window.open = originalWindowOpen;
+                return originalWindowOpen(url, target);
+            };
+
+            if (typeof enviarPedidoWhatsApp === "function") {
+                enviarPedidoWhatsApp();
+            } else if (typeof enviarPedido === "function") {
+                enviarPedido();
+            }
+        }
+    </script>
+</body>
+</html>
